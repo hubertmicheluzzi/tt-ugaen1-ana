@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UGÄNAna_W1 · DG1 · R8 · 21.11.2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
+  :root {
+    --bg:#0d0f14; --bg2:#13161e; --bg3:#1a1f2b; --border:#2a3040;
+    --acc:#4a9eff; --green:#4ade80; --yellow:#fbbf24; --red:#f87171;
+    --orange:#fb923c; --text:#e2e8f0; --dim:#7a8899; --bright:#ffffff;
+    --mono:'IBM Plex Mono',monospace; --sans:'IBM Plex Sans',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;}
+  .container{max-width:1100px;margin:0 auto;padding:28px 24px;display:grid;gap:28px;}
+  .section-label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+  .card-header{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .card-title{font-weight:600;font-size:14px;color:var(--bright);}
+  .card-body{padding:18px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+  .big-score{display:flex;align-items:center;justify-content:center;gap:24px;padding:20px 0;}
+  .big-score .team{font-size:15px;font-weight:600;color:var(--bright);text-align:center;flex:1;}
+  .big-score .team.su9{color:var(--acc);}
+  .big-score .score{font-family:var(--mono);font-size:48px;font-weight:600;}
+  .big-score .score.w{color:var(--green);}
+  .big-score .score.d{color:var(--yellow);}
+  .big-score .score.l{color:var(--red);}
+  .big-score .meta{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:center;margin-top:4px;}
+  .stat-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .stat-chip{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:8px 14px;font-family:var(--mono);}
+  .stat-chip .n{color:var(--dim);font-size:9px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px;}
+  .stat-chip .v{color:var(--bright);font-size:15px;font-weight:600;}
+  .analysis{background:rgba(74,158,255,.05);border:1px solid rgba(74,158,255,.2);border-radius:4px;padding:14px 16px;font-size:13px;line-height:1.8;}
+  .analysis strong{color:var(--acc);}
+  .analysis .warn{color:var(--yellow);font-weight:600;}
+  .analysis .good{color:var(--green);font-weight:600;}
+  .analysis .bad{color:var(--red);font-weight:600;}
+  .analysis .orange{color:var(--orange);font-weight:600;}
+  .games-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px;}
+  .game-cell{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:6px 8px;}
+  .game-cell .gid{font-family:var(--mono);color:var(--dim);font-size:9px;display:block;margin-bottom:2px;}
+  .game-cell .gplayer{color:var(--text);font-size:10px;display:block;margin-bottom:3px;line-height:1.3;}
+  .game-cell .gresult{font-family:var(--mono);font-weight:600;font-size:12px;}
+  .game-cell .gresult.w{color:var(--green);}
+  .game-cell .gresult.l{color:var(--red);}
+  .game-cell .gresult.wo{color:var(--yellow);}
+  .game-cell.doppel{background:rgba(74,158,255,.07);border-color:rgba(74,158,255,.3);}
+  .game-cell.inactive{opacity:.35;}
+  .player-card{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:14px;}
+  .player-name{font-weight:600;font-size:14px;color:var(--bright);margin-bottom:2px;}
+  .player-sub{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:10px;}
+  .pstats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .pstat .pn{font-family:var(--mono);font-size:9px;color:var(--dim);display:block;}
+  .pstat .pv{font-family:var(--mono);font-size:16px;font-weight:600;}
+  .pbar{height:4px;border-radius:2px;background:var(--border);overflow:hidden;margin-bottom:6px;}
+  .pbar-fill{height:100%;border-radius:2px;}
+  .perf-detail{font-size:11px;color:var(--dim);line-height:1.5;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--border);white-space:nowrap;}
+  td{padding:8px 12px;border-bottom:1px solid rgba(42,48,64,.4);vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  tr.su9-row{background:rgba(74,158,255,.08);}
+  tr.su9-row td{color:var(--bright);}
+  tr.hl{background:rgba(251,191,36,.06);}
+  .match-list{list-style:none;display:grid;gap:8px;}
+  .match-item{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:12px 16px;}
+  .match-header{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap;}
+  .match-runde{font-family:var(--mono);font-size:10px;color:var(--dim);}
+  .match-teams{font-weight:600;font-size:13px;color:var(--bright);flex:1;}
+  .match-score{font-family:var(--mono);font-size:17px;font-weight:600;}
+  .match-score.w{color:var(--green);}
+  .match-score.d{color:var(--yellow);}
+  .match-score.l{color:var(--red);}
+  .match-note{font-size:11px;color:var(--dim);}
+  .next-box{background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.3);border-radius:6px;padding:20px;}
+  .next-label{font-family:var(--mono);font-size:11px;color:var(--yellow);letter-spacing:.1em;margin-bottom:10px;}
+  .next-teams{font-size:20px;font-weight:700;color:var(--bright);margin-bottom:4px;}
+  .next-meta{font-family:var(--mono);font-size:12px;color:var(--dim);}
+  footer{text-align:center;padding:20px;font-family:var(--mono);font-size:11px;color:var(--dim);border-top:1px solid var(--border);margin-top:10px;}
+  .bs-team{font-size:16px;font-weight:700;color:var(--dim);}
+  .bs-team.su9{color:var(--acc);}
+  .bs-score{font-family:var(--mono);font-size:44px;font-weight:700;line-height:1.1;}
+  .bs-sub{font-size:11px;color:var(--dim);}
+  .games-grid{grid-template-columns:repeat(5,1fr);}
+  @media(max-width:700px){.games-grid{grid-template-columns:repeat(2,1fr);}.big-score{gap:12px;}.bs-score{font-size:34px;}}
+  .lineup{font-size:12px;color:var(--dim);margin-bottom:8px;font-family:var(--mono);}
+  .note,.legend{font-size:11px;color:var(--dim);margin-top:8px;}
+  .mono{font-family:var(--mono);}
+  .small{font-size:12px;color:var(--dim);}
+  .tscroll{overflow-x:auto;}
+  tr.abst td{color:var(--red);}
+  tr.abst{background:rgba(248,113,113,.05);}
+  .pstat .pv[style*="--bright"]{color:var(--bright);}
+  /* Mobile-Fix: Grid-Kinder dürfen schrumpfen, breite Tabellen scrollen innerhalb der Karte */
+  .container>*{min-width:0;}
+  .card-body{overflow-x:auto;}
+  @media(max-width:700px){
+    .container{padding:16px 12px;gap:22px;}
+    .card-body{padding:12px;}
+    th,td{padding:6px 8px;}
+    .big-score{flex-wrap:wrap;}
+    .next-teams{font-size:17px;}
+  }
+  tr.po-line td{border-top:2px solid var(--acc);}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- ══════════════════════════ 01 ══════════════════════════ -->
+<div>
+<div class="section-label">01 — Aktuelles Ergebnis</div>
+<div class="card">
+<div class="card-header"><span class="card-title">DG1 · Runde 8 · Sa 21.11.2026 · Auswärts</span></div>
+<div class="card-body">
+<div class="big-score">
+<div style="text-align:right"><div class="bs-team su9">UGÄN1</div><div class="bs-sub">Gast · Rang 11</div></div>
+<div style="text-align:center"><div class="bs-score" style="color:var(--yellow)">5:5</div><div class="bs-sub">Unentschieden · 2 Punkte · Auswärts</div></div>
+<div style="text-align:left"><div class="bs-team">KIRB1</div><div class="bs-sub">Heim · Rang 15</div></div>
+</div>
+<div class="stat-row" style="justify-content:center;margin-bottom:16px;">
+<div class="stat-chip"><span class="n">Mannschaftspunkte</span><span class="v" style="color:var(--yellow)">+2</span></div><div class="stat-chip"><span class="n">UGÄN1 Gesamtpunkte</span><span class="v" style="color:var(--yellow)">14</span></div><div class="stat-chip"><span class="n">UGÄN1 Rang</span><span class="v" style="color:var(--yellow)">11 / 16</span></div><div class="stat-chip"><span class="n">Spiele</span><span class="v">5:5</span></div><div class="stat-chip"><span class="n">Sätze</span><span class="v">16:18</span></div>
+</div>
+<div class="analysis"><span class="warn">5:5 beim Tabellenletzten KIRB1</span> — ein Punkt geholt, aber zwei verloren. Nach neun Einzeln stand es 5:4 für UGÄN1, das Doppel Paul/Leonhard verlor 0:3. Paul und Roman je 2/3. <strong>Balint</strong> (RC 2131) gewann alle vier Spiele inkl. Doppel. 14 Punkte, Rang 11.</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════ 02 ══════════════════════════ -->
+<div>
+<div class="section-label">02 — Unsere Spielerleistung · DG1 R8 vs KIRB1</div>
+<div class="two-col">
+<div class="player-card">
+<div class="player-name">Paul · Position B1</div>
+<div class="player-sub">DG1 R8 · Einzel 2/3 · Doppel verloren</div>
+<div class="pstats"><div class="pstat"><span class="pn">Einzelsiege</span><span class="pv" style="color:var(--green)">2</span></div><div class="pstat"><span class="pn">Einzelnied.</span><span class="pv" style="color:var(--yellow)">1</span></div><div class="pstat"><span class="pn">Doppel</span><span class="pv" style="color:var(--red)">✗</span></div></div>
+<div class="pbar"><div class="pbar-fill" style="width:67%;background:var(--green)"></div></div>
+<div class="perf-detail">Spiel 1 vs Juan: <span style="color:var(--green)">3:2 ✓</span> · Spiel 4 vs Balint: <span style="color:var(--red)">0:3 ✗</span> · Spiel 8 vs Oliver: <span style="color:var(--green)">3:0 ✓</span> · Doppel: <span style="color:var(--red)">0:3 ✗</span></div>
+</div>
+<div class="player-card">
+<div class="player-name">Roman · Position B2</div>
+<div class="player-sub">DG1 R8 · Einzel 2/3 · Doppel –</div>
+<div class="pstats"><div class="pstat"><span class="pn">Einzelsiege</span><span class="pv" style="color:var(--green)">2</span></div><div class="pstat"><span class="pn">Einzelnied.</span><span class="pv" style="color:var(--yellow)">1</span></div><div class="pstat"><span class="pn">Doppel</span><span class="pv" style="color:var(--dim)">—</span></div></div>
+<div class="pbar"><div class="pbar-fill" style="width:67%;background:var(--green)"></div></div>
+<div class="perf-detail">Spiel 2 vs Balint: <span style="color:var(--red)">0:3 ✗</span> · Spiel 6 vs Oliver: <span style="color:var(--green)">3:0 ✓</span> · Spiel 9 vs Juan: <span style="color:var(--green)">3:1 ✓</span></div>
+</div>
+<div class="player-card">
+<div class="player-name">Elias · Position B3 (U23)</div>
+<div class="player-sub">DG1 R8 · Einzel 1/2 · Doppel –</div>
+<div class="pstats"><div class="pstat"><span class="pn">Einzelsiege</span><span class="pv" style="color:var(--yellow)">1</span></div><div class="pstat"><span class="pn">Einzelnied.</span><span class="pv" style="color:var(--yellow)">1</span></div><div class="pstat"><span class="pn">Doppel</span><span class="pv" style="color:var(--dim)">—</span></div></div>
+<div class="pbar"><div class="pbar-fill" style="width:50%;background:var(--yellow)"></div></div>
+<div class="perf-detail">Spiel 3 vs Florian: <span style="color:var(--green)">3:0 ✓</span> · Spiel 5 vs Juan: <span style="color:var(--red)">1:3 ✗</span></div>
+</div>
+<div class="player-card">
+<div class="player-name">Leonhard · 4. Spieler (BR)</div>
+<div class="player-sub">DG1 R8 · Einzel 0/1 · Doppel verloren</div>
+<div class="pstats"><div class="pstat"><span class="pn">Einzelsiege</span><span class="pv" style="color:var(--red)">0</span></div><div class="pstat"><span class="pn">Einzelnied.</span><span class="pv" style="color:var(--yellow)">1</span></div><div class="pstat"><span class="pn">Doppel</span><span class="pv" style="color:var(--red)">✗</span></div></div>
+<div class="pbar"><div class="pbar-fill" style="width:0%;background:var(--red)"></div></div>
+<div class="perf-detail">Spiel 7 vs Balint: <span style="color:var(--red)">0:3 ✗</span> · Doppel: <span style="color:var(--red)">0:3 ✗</span></div>
+</div>
+</div>
+<div class="analysis" style="margin-top:12px"><strong>Fazit DG1 R8:</strong> <span class="good">Paul 2/3</span> und <span class="good">Roman 2/3</span> (3:0 gegen Oliver, 3:1 gegen Juan). Elias 1/2 und wurde nach Spiel 6 durch Leonhard ersetzt, der gegen Balint 0:3 verlor. Beide Teams setzten einen 4. Spieler ein.</div>
+</div>
+<!-- ══════════════════════════ 03 ══════════════════════════ -->
+<div>
+<div class="section-label">03 — Der Gegner · KIRB1</div>
+<div class="card">
+<div class="card-body">
+<div class="stat-row" style="margin-bottom:14px"><div class="stat-chip"><span class="n">KIRB1 Rang</span><span class="v" style="color:var(--yellow)">15 / 16</span></div><div class="stat-chip"><span class="n">Punkte</span><span class="v">11</span></div><div class="stat-chip"><span class="n">S-U-N</span><span class="v">0-3-5</span></div><div class="stat-chip"><span class="n">Sp-V</span><span class="v">30:45</span></div></div>
+<table>
+<thead><tr><th>Spieler</th><th>Pos.</th><th>RC*</th><th>AK</th><th>vs UGÄN1</th><th>Ergebnisse (aus Gegnersicht)</th></tr></thead>
+<tbody>
+<tr><td>Juan</td><td>A1</td><td class="mono">1929</td><td>U19</td><td class="mono" style="color:var(--red)">1:2</td><td class="small">Paul 2:3 · Elias 3:1 · Roman 1:3</td></tr>
+<tr><td>Balint</td><td>A2</td><td class="mono">2131</td><td>–</td><td class="mono" style="color:var(--green)">3:0</td><td class="small">Roman 3:0 · Paul 3:0 · Leonhard 3:0</td></tr>
+<tr><td>Florian</td><td>A3</td><td class="mono">1553</td><td>U17</td><td class="mono" style="color:var(--red)">0:1</td><td class="small">Elias 0:3</td></tr>
+<tr><td>Oliver</td><td>AR</td><td class="mono">1664</td><td>U17</td><td class="mono" style="color:var(--red)">0:2</td><td class="small">Roman 0:3 · Paul 0:3</td></tr>
+</tbody>
+</table>
+<div class="note">* RC Stand 09.10.2026 (die API liefert keine RC-Werte)</div>
+<div class="analysis" style="margin-top:12px"><strong>Balint</strong> (RC 2131) ist einer der stärksten Spieler der Liga — 3:0 im Einzel plus Doppelsieg. Sonst war KIRB1 schlagbar: Juan 1/3, Florian und Oliver ohne Sieg.</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════ 04 ══════════════════════════ -->
+<div>
+<div class="section-label">04 — Spiel-Details · Kreuzmatrix DG1 R8</div>
+<div class="card">
+<div class="card-header"><span class="card-title">KIRB1 vs UGÄN1 · Endstand 5:5 (UGÄN1 5:5)</span></div>
+<div class="card-body">
+<div class="lineup">KIRB1 (Heim): A1 Juan · A2 Balint · A3 Florian  |  UGÄN1 (Gast): B1 Paul · B2 Roman · B3 Elias</div>
+<div class="games-grid">
+<div class="game-cell"><span class="gid">1 · A1–B1</span><span class="gplayer">Paul vs Juan</span><span class="gresult w">3:2 ✓</span></div>
+<div class="game-cell"><span class="gid">2 · A2–B2</span><span class="gplayer">Roman vs Balint</span><span class="gresult l">0:3 ✗</span></div>
+<div class="game-cell"><span class="gid">3 · A3–B3</span><span class="gplayer">Elias vs Florian</span><span class="gresult w">3:0 ✓</span></div>
+<div class="game-cell"><span class="gid">4 · A2–B1</span><span class="gplayer">Paul vs Balint</span><span class="gresult l">0:3 ✗</span></div>
+<div class="game-cell"><span class="gid">5 · A1–B3</span><span class="gplayer">Elias vs Juan</span><span class="gresult l">1:3 ✗</span></div>
+<div class="game-cell"><span class="gid">6 · A3–B2</span><span class="gplayer">Roman vs Oliver (4.)</span><span class="gresult w">3:0 ✓</span></div>
+<div class="game-cell"><span class="gid">7 · A2–B3</span><span class="gplayer">Leonhard (4.) vs Balint</span><span class="gresult l">0:3 ✗</span></div>
+<div class="game-cell"><span class="gid">8 · A3–B1</span><span class="gplayer">Paul vs Oliver (4.)</span><span class="gresult w">3:0 ✓</span></div>
+<div class="game-cell"><span class="gid">9 · A1–B2</span><span class="gplayer">Roman vs Juan</span><span class="gresult w">3:1 ✓</span></div>
+<div class="game-cell doppel"><span class="gid">10 · Doppel</span><span class="gplayer">Paul/Leonhard vs Balint/Oliver</span><span class="gresult l">0:3 ✗</span></div>
+</div>
+<div class="note">Ergebnisse aus UGÄN1-Sicht · 4. Spieler: UGÄN1: Leonhard ersetzt Elias ab Spiel 7; KIRB1: Oliver ersetzt Florian ab Spiel 6 · Format: 9 Einzel + 1 Doppel · Endstand mit dem 6. Siegpunkt</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════ 05 ══════════════════════════ -->
+<div>
+<div class="section-label">05 — Gesamtanalyse &amp; Ausblick Saison 2026/27</div>
+<div class="card"><div class="card-body"><div class="analysis"><strong>Remis beim Schlusslicht.</strong> UGÄN1 lag nach neun Einzeln vorne — das verlorene Doppel kostete den Sieg.<br/><br/><strong>Stärken:</strong> Paul bleibt konstant (12:6). Roman mit 2/3 wieder stabil.<br/><br/><span class="warn">Lage:</span> 14 Punkte, Rang 11 — 2 Punkte vor Platz 14, 1 Punkt hinter Platz 8.<br/><br/><strong>Ausblick:</strong> Morgen beim Tabellendritten INNS2.</div></div></div>
+</div>
+<!-- ══════════════════════════ 06 ══════════════════════════ -->
+<div>
+<div class="section-label">06 — Nächstes Spiel</div>
+<div class="next-box">
+<div class="next-label">▶ NÄCHSTES · So 22.11.2026 · 10:00 Uhr · AUSWÄRTS · DG1 R9</div>
+<div class="next-teams">INNS2 – UGÄN1</div>
+<div class="next-meta">VS Reichenau, Turnsaal 2</div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="card-header"><span class="card-title">Vorschau: INNS2 vs UGÄN1</span></div>
+<div class="card-body">
+<div class="stat-row" style="margin-bottom:14px"><div class="stat-chip"><span class="n">Datum</span><span class="v">So 22.11.2026 · 10:00</span></div><div class="stat-chip"><span class="n">Ort</span><span class="v" style="color:var(--yellow)">Auswärts</span></div><div class="stat-chip"><span class="n">INNS2 Rang</span><span class="v">3 / 16</span></div><div class="stat-chip"><span class="n">INNS2 Punkte</span><span class="v">21</span></div><div class="stat-chip"><span class="n">INNS2 Sp-V</span><span class="v">44:24</span></div></div>
+<div class="analysis"><span class="bad">INNS2 ist klarer Favorit</span> (21 Punkte, Sp-V 44:24) mit <strong>Stefan</strong> (RC 2203) und Nikolaos (RC 2054). Jeder Einzelsieg verbessert das Spielverhältnis.</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════ 07 ══════════════════════════ -->
+<div>
+<div class="section-label">07 — Tabellenstand · 2. Herren-Bundesliga 1. Durchgang</div>
+<div class="card">
+<div class="card-header"><span class="card-title">Tabelle 2026/27 · Stand nach R8 (21.11.2026)</span></div>
+<div class="card-body">
+<div class="stat-row" style="margin-bottom:16px"><div class="stat-chip"><span class="n">UGÄN1 Rang</span><span class="v" style="color:var(--yellow)">11 / 16</span></div><div class="stat-chip"><span class="n">Punkte</span><span class="v" style="color:var(--yellow)">14</span></div><div class="stat-chip"><span class="n">Gespielt</span><span class="v">8</span></div><div class="stat-chip"><span class="n">Offen</span><span class="v">7</span></div><div class="stat-chip"><span class="n">Sp-V</span><span class="v">35:40</span></div></div>
+<div class="tscroll"><table>
+<thead><tr><th>Rang</th><th>Mannschaft</th><th>Kürzel</th><th>Sp</th><th>S</th><th>U</th><th>N</th><th>Sp-V</th><th>P</th></tr></thead>
+<tbody>
+<tr class=""><td>1</td><td>SCHWAB Küchen - Tischlerei 1</td><td class="mono">SGVH1</td><td>8</td><td>7</td><td>0</td><td>1</td><td class="mono">45:16</td><td><strong>22</strong></td></tr>
+<tr class=""><td>2</td><td>Muki Ebensee 1</td><td class="mono">SGEB1</td><td>8</td><td>7</td><td>0</td><td>1</td><td class="mono">45:25</td><td><strong>22</strong></td></tr>
+<tr class="hl"><td>3</td><td>Turnerschaft Innsbruck 2</td><td class="mono">INNS2</td><td>8</td><td>6</td><td>1</td><td>1</td><td class="mono">44:24</td><td><strong>21</strong></td></tr>
+<tr class=""><td>4</td><td>TTC Feldkirchen 1</td><td class="mono">FKI1</td><td>8</td><td>4</td><td>2</td><td>2</td><td class="mono">41:31</td><td><strong>18</strong></td></tr>
+<tr class=""><td>5</td><td>Naturfreunde Stadlau 1</td><td class="mono">NFS1</td><td>8</td><td>4</td><td>2</td><td>2</td><td class="mono">40:31</td><td><strong>18</strong></td></tr>
+<tr class=""><td>6</td><td>KSV-HiWay-MEWO 2</td><td class="mono">KAPF2</td><td>8</td><td>4</td><td>2</td><td>2</td><td class="mono">40:32</td><td><strong>18</strong></td></tr>
+<tr class=""><td>7</td><td>SPG Wohnpark Alt-Erlaa - Future 1</td><td class="mono">SGWF1</td><td>8</td><td>5</td><td>0</td><td>3</td><td class="mono">37:34</td><td><strong>18</strong></td></tr>
+<tr class=""><td>8</td><td>TTV Raika Team Cup Wr. Neudorf 2</td><td class="mono">NEUD2</td><td>8</td><td>3</td><td>1</td><td>4</td><td class="mono">38:36</td><td><strong>15</strong></td></tr>
+<tr class="po-line"><td>9</td><td>USV Indigo Graz 1</td><td class="mono">IND1</td><td>8</td><td>3</td><td>1</td><td>4</td><td class="mono">31:35</td><td><strong>15</strong></td></tr>
+<tr class=""><td>10</td><td>SV EBE St. Urban 1</td><td class="mono">URBA1</td><td>8</td><td>3</td><td>1</td><td>4</td><td class="mono">34:39</td><td><strong>15</strong></td></tr>
+<tr class="su9-row"><td>11</td><td>⬤ UTTC Gänserndorf 1</td><td class="mono">UGÄN1</td><td>8</td><td>2</td><td>2</td><td>4</td><td class="mono">35:40</td><td><strong>14</strong></td></tr>
+<tr class=""><td>12</td><td>Naturfreunde Stadlau 2</td><td class="mono">NFS2</td><td>8</td><td>2</td><td>1</td><td>5</td><td class="mono">26:43</td><td><strong>13</strong></td></tr>
+<tr class=""><td>13</td><td>SU Sparkasse Kufstein 2</td><td class="mono">KUST2</td><td>8</td><td>2</td><td>1</td><td>5</td><td class="mono">23:42</td><td><strong>13</strong></td></tr>
+<tr class="abst"><td>14</td><td>UTTC Sparkasse Salzburg 3</td><td class="mono">SALZ3</td><td>8</td><td>1</td><td>2</td><td>5</td><td class="mono">29:44</td><td><strong>12</strong></td></tr>
+<tr class="abst"><td>15</td><td>TTC Raiba Kirchbichl 1</td><td class="mono">KIRB1</td><td>8</td><td>0</td><td>3</td><td>5</td><td class="mono">30:45</td><td><strong>11</strong></td></tr>
+<tr class="abst"><td>16</td><td>TTC Gratwein 1</td><td class="mono">GRS1</td><td>8</td><td>1</td><td>1</td><td>6</td><td class="mono">23:44</td><td><strong>11</strong></td></tr>
+</tbody>
+</table></div>
+<div class="legend">Punkte: Sieg 3 · Unentschieden 2 · Niederlage 1 · Nichtantreten 0 · <span style="color:var(--red)">■</span> Abstiegsplätze 14–16 · <span style="color:var(--acc)">━</span> Grenze oberes / unteres Play-off nach Platz 8</div>
+<div class="note">Tabelle aus den API-Ergebnissen berechnet. Das Satzverhältnis liefert die API nicht — gleiche Rangnummer = Gleichstand nach Punkten und Spielverhältnis (XTTV entscheidet dann über die Sätze).</div>
+<div class="analysis" style="margin-top:14px">Das Mittelfeld bleibt dicht: Platz 8 (NEUD2) hat 15 Punkte, Platz 14 (SALZ3) 12. UGÄN1 liegt genau dazwischen.</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════ 08 ══════════════════════════ -->
+<div>
+<div class="section-label">08 — Spielerstatistiken · Saison gesamt &amp; U23-Tracking</div>
+<div class="two-col">
+<div class="player-card">
+<div class="player-name">Paul</div>
+<div class="player-sub">Stamm · RC 1923 ± 39 · U21</div>
+<div class="pstats"><div class="pstat"><span class="pn">Einsätze</span><span class="pv" style="color:var(--bright)">6</span></div><div class="pstat"><span class="pn">Siege</span><span class="pv" style="color:var(--green)">12</span></div><div class="pstat"><span class="pn">Niederlagen</span><span class="pv" style="color:var(--yellow)">6</span></div><div class="pstat"><span class="pn">Quote</span><span class="pv" style="color:var(--green)">67%</span></div></div>
+<div class="pbar"><div class="pbar-fill" style="width:67%;background:var(--green)"></div></div>
+<div class="perf-detail">R1 2/3 · R2 2/3 · R3 2/3 · R5 2/3 · R7 2/3 · R8 2/3</div>
+</div>
+<div class="player-card">
+<div class="player-name">Elias</div>
+<div class="player-sub">Stamm · RC 1821 ± 48 · U17</div>
+<div class="pstats"><div class="pstat"><span class="pn">Einsätze</span><span class="pv" style="color:var(--bright)">7</span></div><div class="pstat"><span class="pn">Siege</span><span class="pv" style="color:var(--yellow)">8</span></div><div class="pstat"><span class="pn">Niederlagen</span><span class="pv" style="color:var(--red)">11</span></div><div class="pstat"><span class="pn">Quote</span><span class="pv" style="color:var(--yellow)">42%</span></div></div>
+<div class="pbar"><div class="pbar-fill" style="width:42%;background:var(--yellow)"></div></div>
+<div class="perf-detail">R2 1/2 · R3 2/3 · R4 2/3 · R5 2/3 · R6 0/3 · R7 0/3 · R8 1/2</div>
+</div>
+<div class="player-card">
+<div class="player-name">Roman</div>
+<div class="player-sub">Stamm · Mannschaftsführer · RC 1859 ± 48 · S40</div>
+<div class="pstats"><div class="pstat"><span class="pn">Einsätze</span><span class="pv" style="color:var(--bright)">6</span></div><div class="pstat"><span class="pn">Siege</span><span class="pv" style="color:var(--yellow)">7</span></div><div class="pstat"><span class="pn">Niederlagen</span><span class="pv" style="color:var(--red)">10</span></div><div class="pstat"><span class="pn">Quote</span><span class="pv" style="color:var(--yellow)">41%</span></div></div>
+<div class="pbar"><div class="pbar-fill" style="width:41%;background:var(--yellow)"></div></div>
+<div class="perf-detail">R1 1/3 · R2 0/3 · R3 2/2 · R4 1/3 · R6 1/3 · R8 2/3</div>
+</div>
+<div class="player-card">
+<div class="player-name">Leonhard</div>
+<div class="player-sub">Stamm · RC 1832 ± 44 · U21</div>
+<div class="pstats"><div class="pstat"><span class="pn">Einsätze</span><span class="pv" style="color:var(--bright)">7</span></div><div class="pstat"><span class="pn">Siege</span><span class="pv" style="color:var(--yellow)">6</span></div><div class="pstat"><span class="pn">Niederlagen</span><span class="pv" style="color:var(--red)">11</span></div><div class="pstat"><span class="pn">Quote</span><span class="pv" style="color:var(--yellow)">35%</span></div></div>
+<div class="pbar"><div class="pbar-fill" style="width:35%;background:var(--yellow)"></div></div>
+<div class="perf-detail">R1 1/3 · R2 0/1 · R4 1/3 · R5 1/3 · R6 2/3 · R7 1/3 · R8 0/1</div>
+</div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="card-header"><span class="card-title">U23-Pflicht · Position A3/B3</span></div>
+<div class="card-body">
+<table>
+<thead><tr><th>Runde</th><th>Gegner</th><th>UGÄN1 Pos. 3</th><th>AK</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td class="mono">R1</td><td class="mono">SALZ3</td><td>Paul (A3)</td><td>U21</td><td style="color:var(--green)">✓ erfüllt</td></tr>
+<tr><td class="mono">R2</td><td class="mono">KUST2</td><td>Elias (A3), ab Spiel 8 Leonhard (U21)</td><td>U17</td><td style="color:var(--green)">✓ erfüllt</td></tr>
+<tr><td class="mono">R3</td><td class="mono">NFS1</td><td>Elias (B3)</td><td>U17</td><td style="color:var(--green)">✓ erfüllt</td></tr>
+<tr><td class="mono">R4</td><td class="mono">NFS2</td><td>Leonhard (B3)</td><td>U21</td><td style="color:var(--green)">✓ erfüllt</td></tr>
+<tr><td class="mono">R5</td><td class="mono">SGWF1</td><td>Elias (B3)</td><td>U17</td><td style="color:var(--green)">✓ erfüllt</td></tr>
+<tr><td class="mono">R6</td><td class="mono">KAPF2</td><td>Leonhard (A3)</td><td>U21</td><td style="color:var(--green)">✓ erfüllt</td></tr>
+<tr><td class="mono">R7</td><td class="mono">GRS1</td><td>Elias (A3)</td><td>U17</td><td style="color:var(--green)">✓ erfüllt</td></tr>
+<tr><td class="mono">R8</td><td class="mono">KIRB1</td><td>Elias (B3), ab Spiel 7 Leonhard (U21)</td><td>U17</td><td style="color:var(--green)">✓ erfüllt</td></tr>
+</tbody>
+</table>
+<div class="note">U23-taugliche Spieler im Kader: Paul (U21), Leonhard (U21), Elias (U17), Anton (U19). Verstoß → 0:6 Strafverifizierung (§ 9).</div>
+</div>
+</div>
+<div class="note" style="margin-top:8px">RC-Werte Stand 09.10.2026 (die API liefert keine RC). Weitere Kaderspieler ohne Einsatz: Erik, Georg, Johannes, Anton, Gerhard.</div>
+</div>
+<!-- ══════════════════════════ 09 ══════════════════════════ -->
+<div>
+<div class="section-label">09 — Doppelstatistik · Saison 2026/27</div>
+<div class="card">
+<div class="card-header"><span class="card-title">Doppelpaare UGÄN1</span></div>
+<div class="card-body">
+<table>
+<thead><tr><th>Paar</th><th>Einsätze</th><th>Siege</th><th>Niederlagen</th><th>Sätze</th><th>Quote</th></tr></thead>
+<tbody>
+<tr><td><strong>Paul / Leonhard</strong></td><td>3</td><td style="color:var(--green)">2</td><td style="color:var(--red)">1</td><td class="mono">6:6</td><td><span style="color:var(--green);font-family:var(--mono);font-weight:600">67%</span></td></tr>
+<tr><td><strong>Leonhard / Elias</strong></td><td>1</td><td style="color:var(--green)">0</td><td style="color:var(--red)">1</td><td class="mono">1:3</td><td><span style="color:var(--red);font-family:var(--mono);font-weight:600">0%</span></td></tr>
+</tbody>
+</table>
+<div class="analysis" style="margin-top:14px"><strong>Paul/Leonhard</strong> verliert erstmals (0:3 gegen Balint/Oliver) — jetzt 2:1. Das Doppel hatte die Chance auf den Sieg.</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════ 10 ══════════════════════════ -->
+<div>
+<div class="section-label">10 — Alle Ergebnisse · Saison 2026/27</div>
+<ul class="match-list">
+<li class="match-item">
+<div class="match-header"><span class="match-runde">DG1 · R1 · Sa 19.09.2026 · Heim</span><span class="match-teams">UGÄN1 – SALZ3</span><span class="match-score d">5:5</span></div>
+<div class="match-note">Roman/Leonhard/Paul · Roman 1/3, Leonhard 1/3, Paul 2/3 · Doppel Leonhard/Paul 3:2 · alle 10 Spiele</div>
+</li>
+<li class="match-item">
+<div class="match-header"><span class="match-runde">DG1 · R2 · So 20.09.2026 · Heim</span><span class="match-teams">UGÄN1 – KUST2</span><span class="match-score l">3:6</span></div>
+<div class="match-note">Roman/Paul/Elias (+Leonhard ab Spiel 8) · Roman 0/3, Paul 2/3, Elias 1/2, Leonhard 0/1 · Endstand nach Spiel 9</div>
+</li>
+<li class="match-item" style="border-color:rgba(74,222,128,.3)">
+<div class="match-header"><span class="match-runde">DG1 · R3 · Sa 03.10.2026 · Auswärts ★</span><span class="match-teams">NFS1 – UGÄN1</span><span class="match-score w">2:6</span></div>
+<div class="match-note">Paul/Roman/Elias · Paul 2/3, Roman 2/2, Elias 2/3 · Endstand nach Spiel 8</div>
+</li>
+<li class="match-item">
+<div class="match-header"><span class="match-runde">DG1 · R4 · Sa 24.10.2026 · Auswärts</span><span class="match-teams">NFS2 – UGÄN1</span><span class="match-score l">6:4</span></div>
+<div class="match-note">Elias/Roman/Leonhard · Elias 2/3, Roman 1/3, Leonhard 1/3 · Doppel Leonhard/Elias 1:3 · alle 10 Spiele</div>
+</li>
+<li class="match-item" style="border-color:rgba(74,222,128,.3)">
+<div class="match-header"><span class="match-runde">DG1 · R5 · So 25.10.2026 · Auswärts ★</span><span class="match-teams">SGWF1 – UGÄN1</span><span class="match-score w">4:6</span></div>
+<div class="match-note">Paul/Leonhard/Elias · Paul 2/3, Leonhard 1/3, Elias 2/3 · Doppel Paul/Leonhard 3:1 · alle 10 Spiele</div>
+</li>
+<li class="match-item">
+<div class="match-header"><span class="match-runde">DG1 · R6 · Sa 07.11.2026 · Heim</span><span class="match-teams">UGÄN1 – KAPF2</span><span class="match-score l">3:6</span></div>
+<div class="match-note">Elias/Roman/Leonhard · Elias 0/3, Roman 1/3, Leonhard 2/3 · Endstand nach Spiel 9</div>
+</li>
+<li class="match-item">
+<div class="match-header"><span class="match-runde">DG1 · R7 · So 08.11.2026 · Heim</span><span class="match-teams">UGÄN1 – GRS1</span><span class="match-score l">3:6</span></div>
+<div class="match-note">Leonhard/Paul/Elias · Leonhard 1/3, Paul 2/3, Elias 0/3 · Endstand nach Spiel 9</div>
+</li>
+<li class="match-item">
+<div class="match-header"><span class="match-runde">DG1 · R8 · Sa 21.11.2026 · Auswärts</span><span class="match-teams">KIRB1 – UGÄN1</span><span class="match-score d">5:5</span></div>
+<div class="match-note">Paul/Roman/Elias (+Leonhard ab Spiel 7) · Paul 2/3, Roman 2/3, Elias 1/2, Leonhard 0/1 · Doppel Paul/Leonhard 0:3 · alle 10 Spiele</div>
+</li>
+</ul>
+</div>
+<!-- ══════════════════════════ 11 ══════════════════════════ -->
+<div>
+<div class="section-label">11 — Spielplan DG1 · gespielt &amp; offen</div>
+<div class="card">
+<div class="card-header"><span class="card-title">7 offene Spiele · 8 gespielt</span></div>
+<div class="card-body">
+<div class="tscroll"><table>
+<thead><tr><th>R</th><th>Datum</th><th>H/A</th><th>Gegner</th><th>Rang</th><th>Punkte</th><th>Ergebnis / Einschätzung</th></tr></thead>
+<tbody>
+<tr style="opacity:.55"><td class="mono">R1</td><td>Sa 19.09.2026 · 15:00</td><td style="color:var(--green)">Heim</td><td class="mono">SALZ3</td><td>14</td><td>12</td><td style="color:var(--yellow);font-family:var(--mono);font-weight:600">5:5 =</td></tr>
+<tr style="opacity:.55"><td class="mono">R2</td><td>So 20.09.2026 · 10:00</td><td style="color:var(--green)">Heim</td><td class="mono">KUST2</td><td>13</td><td>13</td><td style="color:var(--red);font-family:var(--mono);font-weight:600">3:6 ✗</td></tr>
+<tr style="opacity:.55"><td class="mono">R3</td><td>Sa 03.10.2026 · 15:00</td><td style="color:var(--yellow)">Auswärts</td><td class="mono">NFS1</td><td>5</td><td>18</td><td style="color:var(--green);font-family:var(--mono);font-weight:600">6:2 ✓</td></tr>
+<tr style="opacity:.55"><td class="mono">R4</td><td>Sa 24.10.2026 · 15:00</td><td style="color:var(--yellow)">Auswärts</td><td class="mono">NFS2</td><td>12</td><td>13</td><td style="color:var(--red);font-family:var(--mono);font-weight:600">4:6 ✗</td></tr>
+<tr style="opacity:.55"><td class="mono">R5</td><td>So 25.10.2026 · 10:00</td><td style="color:var(--yellow)">Auswärts</td><td class="mono">SGWF1</td><td>7</td><td>18</td><td style="color:var(--green);font-family:var(--mono);font-weight:600">6:4 ✓</td></tr>
+<tr style="opacity:.55"><td class="mono">R6</td><td>Sa 07.11.2026 · 15:00</td><td style="color:var(--green)">Heim</td><td class="mono">KAPF2</td><td>6</td><td>18</td><td style="color:var(--red);font-family:var(--mono);font-weight:600">3:6 ✗</td></tr>
+<tr style="opacity:.55"><td class="mono">R7</td><td>So 08.11.2026 · 10:00</td><td style="color:var(--green)">Heim</td><td class="mono">GRS1</td><td>16</td><td>11</td><td style="color:var(--red);font-family:var(--mono);font-weight:600">3:6 ✗</td></tr>
+<tr style="opacity:.55"><td class="mono">R8</td><td>Sa 21.11.2026 · 15:00</td><td style="color:var(--yellow)">Auswärts</td><td class="mono">KIRB1</td><td>15</td><td>11</td><td style="color:var(--yellow);font-family:var(--mono);font-weight:600">5:5 =</td></tr>
+<tr class="hl"><td class="mono">R9</td><td>So 22.11.2026 · 10:00</td><td style="color:var(--yellow)">Auswärts</td><td class="mono">INNS2</td><td>3</td><td>21</td><td style="color:var(--red);font-family:var(--mono)">Schwer</td></tr>
+<tr><td class="mono">R11</td><td>Fr 11.12.2026 · 19:00</td><td style="color:var(--green)">Heim</td><td class="mono">SGEB1</td><td>2</td><td>22</td><td style="color:var(--red);font-family:var(--mono)">Schwer</td></tr>
+<tr><td class="mono">R10</td><td>Sa 12.12.2026 · 15:00</td><td style="color:var(--green)">Heim</td><td class="mono">URBA1</td><td>10</td><td>15</td><td style="color:var(--yellow);font-family:var(--mono)">Offen</td></tr>
+<tr><td class="mono">R12</td><td>Datum offen</td><td style="color:var(--green)">Heim</td><td class="mono">NEUD2</td><td>8</td><td>15</td><td style="color:var(--yellow);font-family:var(--mono)">Offen</td></tr>
+<tr><td class="mono">R13</td><td>Datum offen</td><td style="color:var(--green)">Heim</td><td class="mono">SGVH1</td><td>1</td><td>22</td><td style="color:var(--red);font-family:var(--mono)">Schwer</td></tr>
+<tr><td class="mono">R14</td><td>Datum offen</td><td style="color:var(--yellow)">Auswärts</td><td class="mono">FKI1</td><td>4</td><td>18</td><td style="color:var(--red);font-family:var(--mono)">Schwer</td></tr>
+<tr><td class="mono">R15</td><td>Datum offen</td><td style="color:var(--yellow)">Auswärts</td><td class="mono">IND1</td><td>9</td><td>15</td><td style="color:var(--yellow);font-family:var(--mono)">Offen</td></tr>
+</tbody>
+</table></div>
+<div class="analysis" style="margin-top:14px">Nach INNS2 folgen die Heimspiele gegen SGEB1 und URBA1 im Dezember — gegen URBA1 (Mittelfeld) muss gepunktet werden.</div>
+</div>
+</div>
+</div>
+</div><!-- /container -->
+</body>
+<!-- build:2026-11-29 · Daten: XTTV-API -->
+</html>
